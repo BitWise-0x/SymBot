@@ -1,15 +1,18 @@
 
 # MongoDB ReplicaSet Manager for Docker Swarm
 
-This is the source-code for the [MongoDB ReplicaSet Manager](https://github.com/JackieTreeh0rn/MongoDB-ReplicaSet-Manager) for Docker Swarm used in this SymBot branch - it is provided here for reference only.  
+Reference copy of the [MongoDB ReplicaSet Manager](https://github.com/JackieTreeh0rn/MongoDB-ReplicaSet-Manager) source used by this branch's stack. The current source and its [README](https://github.com/JackieTreeh0rn/MongoDB-ReplicaSet-Manager/blob/main/README.md) are in that repository.
 
-Please refer to the original [**README**](https://github.com/JackieTreeh0rn/MongoDB-ReplicaSet-Manager/blob/main/README.md) in the source repo for the latest updates.  
-  
-    
-The [docker-compose-stack.yml](../docker/docker-compose-stack.yml) will pull the latest image version of this tool automatically.  
+| Item | Detail |
+| --- | --- |
+| Image | [docker-compose-stack.yml](../docker/docker-compose-stack.yml) pulls `jackietreehorn/mongo-replica-ctrl:latest` from Docker Hub |
+| Local build | `./build.sh` builds `mongo-replica-ctrl:latest` from this folder |
+| Replica set check | `./docker-mongodb_config-check.sh` prints `rs.status()` and `rs.config()` from a node in the swarm |
 
-If building from scratch, be sure to pull the latest version first:  
+Building from the current source:
 
-
-- `git clone https://github.com/JackieTreeh0rn/MongoDB-ReplicaSet-Manager`
-- `./build.sh`
+```sh
+git clone https://github.com/JackieTreeh0rn/MongoDB-ReplicaSet-Manager
+cd MongoDB-ReplicaSet-Manager
+./build.sh
+```
