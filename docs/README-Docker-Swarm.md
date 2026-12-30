@@ -1,6 +1,6 @@
 # SymBot on Docker Swarm with a MongoDB Replica Set
 
-The `docker-swarm` branch runs SymBot across a Docker Swarm cluster, self-hosted or in the cloud, with its database as a MongoDB replica set. The [**MongoDB ReplicaSet Manager**](https://github.com/JackieTreeh0rn/MongoDB-ReplicaSet-Manager) (`dbcontroller`) deploys, monitors and reconfigures that replica set as the swarm changes.
+The `docker-swarm` branch runs SymBot across a Docker Swarm cluster, self-hosted or in the cloud, with its database as a MongoDB replica set. The [**MongoDB ReplicaSet Manager**](https://github.com/BitWise-0x/MongoDB-ReplicaSet-Manager) (`dbcontroller`) deploys, monitors and reconfigures that replica set as the swarm changes.
 
 ## Features
 
@@ -47,7 +47,7 @@ flowchart LR
 
 | Component | Version |
 | --- | --- |
-| MongoDB | 6.0 or later; the recipe uses `7.0.6` |
+| MongoDB | 7.0 or 8.0; the recipe uses `7.0.6` |
 | Docker | Engine with Swarm mode |
 | Operating system | Linux |
 | `mongo-replica-ctrl` image | `linux/amd64`, `linux/arm/v7`, `linux/arm64` |
@@ -62,8 +62,11 @@ cd SymBot/docker
 ```
 
 1. Set the variables in [`mongo-rs.env`](/docker/mongo-rs.env) (see below). Most setups change only `STACK_NAME`.
-2. The stack runs the pre-built image `jackietreehorn/symbot:noconfig`, which has placeholder API keys and connects to neither 3CQS signals nor exchanges. [`/docker/build.sh`](/docker/build.sh) builds your own image as `${STACK_NAME}:latest`.
-3. Set `mongo_db_url` in [`/config/app.json`](/config/app.json). A replica set needs `?replicaSet=<name>` in the connection string, and SymBot reads it from `app.json` only, not from environment variables. With the values in `mongo-rs.env`:
+2. Choose the SymBot image. The stack runs the pre-built `jackietreehorn/symbot:noconfig`, a demo of SymBot 0.99.1000-beta.0 with placeholder API keys and the default database settings. To run this branch's version with your own configuration:
+   - edit [`/config`](/config), which is copied into the image at build time
+   - run [`/docker/build.sh`](/docker/build.sh), which builds `${STACK_NAME}:latest` on the local node; a swarm with several nodes needs the image in a registry
+   - set that image on the `web` service in [`docker-compose-stack.yml`](/docker/docker-compose-stack.yml)
+3. In your own image, `mongo_db_url` in [`/config/app.json`](/config/app.json) must match `mongo-rs.env`. A replica set needs `?replicaSet=<name>` in the connection string, and SymBot reads it from `app.json` only, not from environment variables. With the default values:
 
    ```
    "mongo_db_url": "mongodb://symbot:symbot123@database/symbot?replicaSet=rs"
@@ -104,7 +107,7 @@ flowchart TD
   watch -->|change| inspect
 ```
 
-The stack pulls `jackietreehorn/mongo-replica-ctrl:latest` from Docker Hub. [`/dbcontroller`](/dbcontroller) holds a copy of the manager's source and a `build.sh` for a local image; the current source is the [MongoDB ReplicaSet Manager](https://github.com/JackieTreeh0rn/MongoDB-ReplicaSet-Manager) repository.
+The stack pulls `jackietreehorn/mongo-replica-ctrl:latest` from Docker Hub. [`/dbcontroller`](/dbcontroller) holds a copy of the manager's 1.03 source and a `build.sh` for a local image; `latest` is 1.04 and the current source is the [MongoDB ReplicaSet Manager](https://github.com/BitWise-0x/MongoDB-ReplicaSet-Manager) repository.
 
 ## Troubleshooting
 
@@ -150,5 +153,5 @@ members: [
 - Røb
     - Mail: jackietreehorn01@protonmail.com
     - Discord: [discordapp.com/users/916819244048592936](https://discordapp.com/users/916819244048592936)
-    - GitHub: [github.com/jackietreeh0rn](https://github.com/jackietreeh0rn)
+    - GitHub: [github.com/BitWise-0x](https://github.com/BitWise-0x)
     - DockerHub: [hub.docker.com/u/jackietreehorn](https://hub.docker.com/u/jackietreehorn)
