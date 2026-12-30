@@ -76,7 +76,9 @@ docs/*.md
 # Editor / OS cruft that must never ship in the image.
 **/.DS_Store
 
-# Swarm-branch exclusions. docs/ is documentation the running image never serves, and dbcontroller/
-# is the MongoDB-ReplicaSet-Manager source that ships as its own image, not baked into the SymBot one.
-docs/
+# Swarm-branch exclusions. dbcontroller/ is the MongoDB-ReplicaSet-Manager source that ships as its own
+# image, not baked into the SymBot one.
 dbcontroller/
+.claude/
+.mcp/
+.mcp.json
