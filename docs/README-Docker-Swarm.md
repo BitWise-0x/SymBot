@@ -62,7 +62,7 @@ cd SymBot/docker
 ```
 
 1. Set the variables in [`mongo-rs.env`](/docker/mongo-rs.env) (see below). Most setups change only `STACK_NAME`.
-2. Choose the SymBot image. The stack runs the pre-built `jackietreehorn/symbot:noconfig`, a demo of SymBot 0.99.1000-beta.0 with placeholder API keys and the default database settings. To run this branch's version with your own configuration:
+2. Choose the SymBot image. The stack runs the pre-built `jackietreehorn/symbot:noconfig`, SymBot 7.6 with no API keys, the default database settings and the default login password `admin`. Change the password on the Configuration page before port 3000 is reachable from other networks. To build an image with your own configuration:
    - edit [`/config`](/config), which is copied into the image at build time
    - run [`/docker/build.sh`](/docker/build.sh), which builds `${STACK_NAME}:latest` on the local node; a swarm with several nodes needs the image in a registry
    - set that image on the `web` service in [`docker-compose-stack.yml`](/docker/docker-compose-stack.yml)
@@ -119,7 +119,7 @@ The stack pulls `jackietreehorn/mongo-replica-ctrl:latest` from Docker Hub. [`/d
 | MongoDB port | 27017 is internal to the stack; publishing or changing it breaks replica set management |
 | Firewalls and SELinux | SELinux blocks MongoDB unless configured for it (`sestatus`); host firewalls (`firewalld`, `ufw`) must allow the swarm and MongoDB traffic |
 | Networking | Docker assigns the `_backend` subnet; [`deploy.sh`](/docker/deploy.sh) carries a commented line that pins one (`--subnet`, `--gateway`) for networks that overlap. Keeping the overlay between redeployments keeps the subnet the replica set was configured with |
-| Persistent data | the `database` service is global, one task per node, each with its own external volume |
+| Persistent data | the `database` service is global, one task per node, each with its own external volume. On `web` only the logs have a volume; configuration changed in the UI, uploads and backups are lost when the container is replaced |
 | Health checks | [`mongo-healthcheck`](/docker/mongo-healthcheck), passed as a Docker config, checks that MongoDB answers; replica set health is the controller's job |
 | Start-up time | dependent services (SymBot, Mongo Express) restart until the replica set has a primary; a first deployment takes longest |
 
@@ -150,8 +150,5 @@ members: [
 ```
 
 ## Contact
-- Røb
-    - Mail: jackietreehorn01@protonmail.com
-    - Discord: [discordapp.com/users/916819244048592936](https://discordapp.com/users/916819244048592936)
-    - GitHub: [github.com/BitWise-0x](https://github.com/BitWise-0x)
-    - DockerHub: [hub.docker.com/u/jackietreehorn](https://hub.docker.com/u/jackietreehorn)
+- GitHub: [github.com/BitWise-0x](https://github.com/BitWise-0x)
+- Docker Hub: [hub.docker.com/u/jackietreehorn](https://hub.docker.com/u/jackietreehorn)

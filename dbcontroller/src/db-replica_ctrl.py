@@ -1,8 +1,6 @@
 """
 AUTHOR: 
-    Røb
-    jackietreehorn01@protonmail.com
-    https://github.com/JackieTreeh0rn/MongoDB-ReplicaSet-Manager
+    https://github.com/BitWise-0x/MongoDB-ReplicaSet-Manager
 
 NAME: 
     MongoDB ReplicaSet Manager for Docker Swarm
