@@ -10,3 +10,5 @@ package-lock.json
 
 # Local working notes for this fork; never committed.
 .claude/
+.mcp/
+.mcp.json
